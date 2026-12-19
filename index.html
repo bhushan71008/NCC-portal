@@ -1,87 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#142B4A">
-  <meta name="description" content="MAVERICKS — NCC cadet community portal. Events, announcements and cadet services.">
-  <title>MAVERICKS | NCC Cadet Portal</title>
-  <style>
-    :root{--navy:#142B4A;--red:#D62839;--sky:#55B9E8;--ink:#182638;--muted:#64748b;--paper:#f4f7fb;--white:#fff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
-    a{color:inherit;text-decoration:none}.topline{height:5px;background:linear-gradient(90deg,var(--red) 0 33.33%,var(--white) 33.33% 66.66%,var(--sky) 66.66%)}
-    header{background:var(--navy);color:white;position:sticky;top:0;z-index:10;box-shadow:0 8px 25px #0c1c3026}
-    .nav{max-width:1180px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.crest{width:42px;height:42px;border:2px solid var(--sky);border-radius:50%;display:grid;place-items:center;color:var(--sky);font-size:13px;font-weight:900}
-    .brand small{display:block;font-size:9px;letter-spacing:2.3px;color:#b9d9eb;margin-top:2px}
-    nav{display:flex;gap:26px;align-items:center;font-size:13px;color:#e5edf5}nav a:hover{color:var(--sky)}
-    .nav-cta,.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:7px;padding:12px 19px;font-weight:800;cursor:pointer;transition:.2s}
-    .nav-cta,.btn-red{background:var(--red);color:white}.nav-cta:hover,.btn-red:hover{background:#b91f2e;transform:translateY(-1px)}
-    .hero{background:radial-gradient(circle at 78% 30%,#234c72 0,transparent 33%),linear-gradient(120deg,#10233c,#142B4A 65%,#193b5d);color:white;overflow:hidden}
-    .hero-inner{max-width:1180px;margin:auto;padding:92px 24px 100px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-    .eyebrow{color:var(--sky);font-size:12px;letter-spacing:3px;font-weight:900;text-transform:uppercase}
-    h1{font-size:clamp(46px,7vw,82px);line-height:.98;letter-spacing:2px;margin:18px 0 18px;font-weight:950}
-    h1 span{color:var(--sky)}.hero p{max-width:600px;color:#d2deea;line-height:1.8;font-size:16px}
-    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{padding:14px 22px}.btn-outline{border:1px solid #8fb4ce;color:white;background:transparent}.btn-outline:hover{background:#ffffff14}
-    .hero-panel{border:1px solid #ffffff2b;background:#ffffff0c;border-radius:18px;padding:30px;backdrop-filter:blur(5px)}
-    .panel-mark{width:100px;height:100px;border:2px solid var(--sky);border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;color:var(--sky);font-size:24px;font-weight:950;letter-spacing:2px;box-shadow:0 0 0 10px #55b9e812}
-    .hero-panel h2{text-align:center;font-size:18px;letter-spacing:2px;margin:0 0 8px}.hero-panel p{text-align:center;font-size:12px;margin:0 auto;color:#b9c9d8}
-    .stripe{height:7px;margin-top:25px;background:linear-gradient(90deg,var(--red) 0 33%,white 33% 66%,var(--sky) 66%)}
-    .section{max-width:1180px;margin:auto;padding:76px 24px}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.section-head .eyebrow{color:#2386b5}.section h2{font-size:clamp(28px,4vw,38px);color:var(--navy);margin:10px 0}.section-head p{color:var(--muted);line-height:1.7}
-    .access-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.access-card{background:white;border:1px solid #e4eaf1;border-radius:14px;padding:30px;box-shadow:0 10px 30px #10233c0a}
-    .access-card.admin{border-top:4px solid var(--red)}.access-card.cadet{border-top:4px solid var(--sky)}
-    .access-icon{width:48px;height:48px;border-radius:12px;background:#eaf6fc;color:#1685b7;display:grid;place-items:center;font-size:22px}.admin .access-icon{background:#fff0f1;color:var(--red)}
-    .access-card h3{color:var(--navy);font-size:22px;margin:19px 0 8px}.access-card p{color:var(--muted);line-height:1.7;font-size:14px;min-height:48px}
-    .card-link{display:inline-flex;margin-top:12px;color:var(--navy);font-weight:850;font-size:14px}.card-link span{color:var(--red);margin-left:8px}
-    .features{background:white}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:24px;border:1px solid #e7edf3;border-radius:12px}.feature .num{font-size:12px;color:var(--red);font-weight:900;letter-spacing:2px}.feature h3{color:var(--navy);margin:12px 0 8px}.feature p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
-    .notice{background:#e9f6fc;border-left:4px solid var(--sky);padding:18px 20px;border-radius:8px;color:#24435a;font-size:13px;line-height:1.6;margin-top:30px}
-    footer{background:#0d1d32;color:#b8c7d6}.footer-inner{max-width:1180px;margin:auto;padding:28px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px}
-    @media(max-width:760px){nav{display:none}.hero-inner{grid-template-columns:1fr;padding:65px 22px}.hero-panel{max-width:420px}.access-grid,.feature-grid{grid-template-columns:1fr}.section{padding:58px 22px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081a30">
+<meta name="description" content="Mavericks — discover the National Cadet Corps, NCC Air Wing and 1 Maharashtra Air Squadron.">
+<title>MAVERICKS | NCC Air Wing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#081a30;--navy2:#102b49;--red:#d62839;--sky:#55b9e8;--white:#f6f9fc;--muted:#a9b9c9;--line:#29415b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--navy);color:var(--white);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.topline{height:5px;background:linear-gradient(90deg,var(--red) 0 33.33%,#f5f7fa 33.33% 66.66%,var(--sky) 66.66%)}
+header{position:sticky;top:0;z-index:20;background:#081a30ed;border-bottom:1px solid #ffffff16;backdrop-filter:blur(14px)}.nav{max-width:1240px;margin:auto;padding:14px 26px;display:flex;align-items:center;gap:30px;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px}.crest{height:42px;width:42px;border:2px solid var(--sky);border-radius:50%;display:grid;place-items:center;color:var(--sky);font-family:'Barlow Condensed';font-size:25px}.brand small{display:block;color:#a9cde0;font-size:9px;letter-spacing:2.1px;margin-top:3px}nav{display:flex;align-items:center;gap:25px;color:#d1dce6;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}nav a:hover{color:var(--sky)}.login{background:var(--red);padding:12px 19px;border-radius:4px;font-size:12px;font-weight:900;letter-spacing:1.3px;box-shadow:0 8px 22px #d6283938}.login:hover{background:#ef3d4e}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 11px;border-radius:4px}
+.hero{min-height:680px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#061629 0%,#081a30eF 37%,#081a3070 100%),linear-gradient(0deg,#081a30 0%,transparent 35%),url('https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=2200&q=90') center 46%/cover no-repeat}.hero:after{content:"";position:absolute;right:-150px;top:80px;width:430px;height:430px;border:1px solid #55b9e82b;border-radius:50%;box-shadow:0 0 0 50px #55b9e80a,0 0 0 100px #55b9e806;pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:1240px;width:100%;margin:auto;padding:105px 26px 115px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:4px;color:var(--sky);text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:34px;height:2px;background:var(--red)}h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}h1{font-size:clamp(65px,10vw,126px);line-height:.82;letter-spacing:1px;margin:28px 0 24px;max-width:780px;font-weight:900}h1 span{color:var(--sky)}.hero-copy{max-width:560px;color:#d4dce5;line-height:1.8;font-size:15px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:3px;font-size:11px;letter-spacing:1.5px;font-weight:900;text-transform:uppercase;transition:.25s}.btn-primary{background:var(--red)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 25px #d6283950}.btn-ghost{border:1px solid #ffffff70;background:#081a3050}.btn-ghost:hover{border-color:var(--sky);color:var(--sky)}.hero-meta{position:absolute;bottom:30px;right:26px;z-index:2;color:#c6d4e0;font-size:10px;letter-spacing:2px;text-transform:uppercase;writing-mode:vertical-rl}
+.ticker{background:var(--red);overflow:hidden;white-space:nowrap;padding:12px 0;font-family:'Barlow Condensed';font-size:17px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.ticker-track{display:inline-block;animation:marquee 28s linear infinite}.ticker span{padding:0 30px}.ticker b{color:#ffd9de}@keyframes marquee{to{transform:translateX(-50%)}}
+.section{max-width:1240px;margin:auto;padding:94px 26px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}.section-head h2{font-size:clamp(40px,6vw,66px);line-height:.9;margin:12px 0 0}.section-head p{max-width:460px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}.accent{color:var(--sky)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.image-frame{min-height:420px;position:relative;background:linear-gradient(0deg,#081a3055,#081a3000),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85') center/cover;border:1px solid var(--line)}.image-frame:before{content:"NCC • INDIA";position:absolute;bottom:20px;left:20px;background:var(--red);padding:10px 14px;font-size:10px;font-weight:900;letter-spacing:2px}.image-frame:after{content:"";position:absolute;inset:13px;border:1px solid #ffffff45;pointer-events:none}.copy h3{font-size:39px;margin:0 0 15px}.copy p{font-size:13px;color:var(--muted);line-height:1.9}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}.fact{border-left:2px solid var(--sky);background:#102b49;padding:14px}.fact strong{display:block;font-family:'Barlow Condensed';font-size:21px;letter-spacing:1px}.fact small{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.dark-band{background:#0c223b;border-top:1px solid #ffffff0c;border-bottom:1px solid #ffffff0c}.wing-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.wing-card{position:relative;min-height:370px;overflow:hidden;border:1px solid var(--line);background:#102b49}.wing-card img{width:100%;height:225px;object-fit:cover;display:block;filter:saturate(.75)}.wing-card .card-body{padding:24px}.wing-card h3{font-size:31px;margin:0 0 7px}.wing-card p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}.tag{font-size:9px;color:var(--sky);letter-spacing:2px;font-weight:900;text-transform:uppercase;margin-bottom:10px}.squadron{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}.squadron-mark{min-height:350px;display:grid;place-items:center;background:radial-gradient(circle,#1d466b 0,#0b2139 62%);border:1px solid var(--line);position:relative}.squadron-mark:before,.squadron-mark:after{content:"";position:absolute;background:var(--red)}.squadron-mark:before{height:2px;width:75%;top:50%}.squadron-mark:after{width:2px;height:75%;left:50%}.roundel{position:relative;z-index:1;width:160px;height:160px;border:9px solid var(--sky);border-radius:50%;background:var(--navy);display:grid;place-items:center;box-shadow:0 0 0 10px #081a30,0 0 0 11px #ffffff35}.roundel span{font-family:'Barlow Condensed';font-size:27px;font-weight:900;text-align:center;line-height:1.05}.squadron-copy h2{font-size:clamp(42px,6vw,68px);line-height:.9;margin:12px 0}.squadron-copy p{font-size:13px;color:var(--muted);line-height:1.9}.squadron-note{border-left:3px solid var(--red);padding:13px 16px;background:#102b49;color:#c9d6e2;font-size:11px;line-height:1.7;margin-top:22px}
+.gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:190px 190px;gap:12px}.gallery-tile{position:relative;overflow:hidden;background:#102b49}.gallery-tile:first-child{grid-row:span 2}.gallery-tile img{height:100%;width:100%;object-fit:cover;filter:saturate(.7);transition:transform .6s,filter .4s}.gallery-tile:hover img{transform:scale(1.06);filter:saturate(1)}.gallery-tile span{position:absolute;bottom:0;left:0;right:0;padding:28px 15px 13px;background:linear-gradient(transparent,#081a30d9);font-family:'Barlow Condensed';font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.access{background:linear-gradient(120deg,#102b49,#081a30)}.access-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.access-card{padding:30px;border:1px solid #ffffff24;background:#ffffff08;position:relative;overflow:hidden}.access-card:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #55b9e82b;border-radius:50%;right:-45px;bottom:-55px}.access-card.admin{border-top:3px solid var(--red)}.access-card.cadet{border-top:3px solid var(--sky)}.access-card h3{font-size:32px;margin:4px 0 8px}.access-card p{font-size:12px;color:var(--muted);line-height:1.8;max-width:440px}.access-card .btn{margin-top:14px}
+footer{background:#051222;border-top:1px solid var(--line)}.footer-inner{max-width:1240px;margin:auto;padding:28px 26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#8396a9;font-size:10px;letter-spacing:1px;text-transform:uppercase}.footer-brand{color:white;font-weight:900;letter-spacing:2px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}.delay1{transition-delay:.12s}.delay2{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:850px){nav{display:none}.menu{display:block}.nav.open nav{display:flex;position:absolute;top:70px;left:0;right:0;padding:20px 26px;background:var(--navy);flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.hero{min-height:610px;background-position:58% center}.hero-inner{padding:85px 24px}.about-grid,.squadron{grid-template-columns:1fr}.image-frame{min-height:320px}.section-head{display:block}.section-head p{margin-top:18px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}.gallery-tile:first-child{grid-row:span 2}.gallery-tile:last-child{grid-column:span 2}}
+@media(max-width:560px){.nav{padding:12px 17px}.login{padding:10px 12px;font-size:10px}.hero-inner{padding:78px 20px 95px}h1{font-size:67px}.hero-copy{font-size:13px}.section{padding:68px 20px}.wing-grid,.access-grid{grid-template-columns:1fr}.wing-card{min-height:0}.squadron-mark{min-height:280px}.gallery-grid{grid-template-rows:170px 130px 130px}.facts{gap:8px}.fact{padding:11px}.hero-meta{display:none}}
+</style>
 </head>
 <body>
-  <div class="topline"></div>
-  <header>
-    <div class="nav">
-      <a class="brand" href="#home"><span class="crest">M</span><span>MAVERICKS<small>NCC CADET PORTAL</small></span></a>
-      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#access">Portal access</a><a href="#services">Services</a></nav>
-      <a class="nav-cta" href="#access">LOGIN <span aria-hidden="true">→</span></a>
-    </div>
-  </header>
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-inner">
-        <div>
-          <div class="eyebrow">Discipline · Leadership · Service</div>
-          <h1>WELCOME TO<br><span>MAVERICKS</span></h1>
-          <p>A dedicated digital space for our NCC cadet community. Stay informed, prepare for upcoming events and keep your cadet activities organised in one place.</p>
-          <div class="hero-actions"><a class="btn btn-red" href="#access">ENTER PORTAL <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#services">EXPLORE SERVICES</a></div>
-        </div>
-        <div class="hero-panel">
-          <div class="panel-mark">M</div>
-          <h2>ONE TEAM. ONE STANDARD.</h2>
-          <p>A community built on commitment, courage and comradeship.</p>
-          <div class="stripe"></div>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="access">
-      <div class="section-head"><div class="eyebrow">Secure access</div><h2>Choose your portal</h2><p>Select the access area that matches your role. Cadet and administrator services will be developed as separate, protected areas.</p></div>
-      <div class="access-grid">
-        <article class="access-card cadet"><div class="access-icon" aria-hidden="true">★</div><h3>Cadet Portal</h3><p>Access your cadet profile, view announcements, check upcoming events and respond to attendance requests.</p><a class="card-link" href="cadet-login.html">CADET LOGIN <span>→</span></a></article>
-        <article class="access-card admin"><div class="access-icon" aria-hidden="true">▣</div><h3>Administrator Portal</h3><p>Manage cadet records, publish notices, organise events and review attendance.</p><a class="card-link" href="admin-login.html">ADMIN LOGIN <span>→</span></a></article>
-      </div>
-      <div class="notice"><strong>Development preview:</strong> This is the first homepage build. Login pages, secure authentication and live cadet data are not connected yet. Do not enter real passwords until authentication is implemented.</div>
-    </section>
-    <section class="features" id="services"><div class="section"><div class="section-head"><div class="eyebrow">Inside the portal</div><h2>Everything in one place</h2><p>The portal will bring essential cadet activities together in a clear, easy-to-use interface.</p></div>
-      <div class="feature-grid">
-        <article class="feature"><div class="num">01 / PROFILE</div><h3>Cadet records</h3><p>Personal cadet details, unit information and participation history in one profile.</p></article>
-        <article class="feature"><div class="num">02 / EVENTS</div><h3>Events & attendance</h3><p>Upcoming activities with a simple response for attending or not attending.</p></article>
-        <article class="feature"><div class="num">03 / UPDATES</div><h3>Notices & updates</h3><p>Important announcements and instructions in a central notice area.</p></article>
-      </div>
-    </div></section>
-  </main>
-  <footer><div class="footer-inner"><span>© <span id="year"></span> MAVERICKS NCC Portal</span><span>Discipline · Leadership · Service</span></div></footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<div class="topline"></div>
+<header>
+ <div class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="Mavericks home"><span class="crest">M</span><span>MAVERICKS<small>NCC • AIR WING COMMUNITY</small></span></a>
+  <nav aria-label="Main navigation"><a href="#ncc">NCC</a><a href="#airwing">Air Wing</a><a href="#squadron">1 Mah Air Sqn</a><a href="#gallery">Gallery</a></nav>
+  <a class="login" href="#login">LOGIN ↗</a>
+  <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">National Cadet Corps • Air Wing</div>
+  <h1>RISE ABOVE.<br><span>LEAD FORWARD.</span></h1>
+  <p class="hero-copy">A spirit of discipline. A mindset of service. A passion for aviation. Discover the world of the National Cadet Corps Air Wing and the cadet journey with 1 Maharashtra Air Squadron.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#ncc">EXPLORE NCC <span>↗</span></a><a class="btn btn-ghost" href="#login">CADET PORTAL LOGIN <span>→</span></a></div>
+ </div>
+ <div class="hero-meta">DISCIPLINE • UNITY • SERVICE</div>
+</section>
+<div class="ticker"><div class="ticker-track"><span>UNITY <b>✦</b> DISCIPLINE <b>✦</b> LEADERSHIP <b>✦</b> ADVENTURE <b>✦</b> SERVICE <b>✦</b></span><span>UNITY <b>✦</b> DISCIPLINE <b>✦</b> LEADERSHIP <b>✦</b> ADVENTURE <b>✦</b> SERVICE <b>✦</b></span></div></div>
+<section class="section" id="ncc">
+ <div class="section-head reveal"><div><div class="eyebrow">01 / The organisation</div><h2>MORE THAN A<br><span class="accent">UNIFORM.</span></h2></div><p>The National Cadet Corps is India's youth development movement, bringing together young people through disciplined training, leadership, adventure and community service.</p></div>
+ <div class="about-grid">
+  <div class="image-frame reveal" role="img" aria-label="Aircraft in flight"></div>
+  <div class="copy reveal delay1"><div class="tag">National Cadet Corps • India</div><h3>SHAPING TOMORROW'S LEADERS</h3><p>NCC provides young people opportunities to develop character, comradeship, discipline, leadership, a spirit of adventure and ideals of selfless service. Cadets take part in institutional training, camps, social service and a range of activities that build confidence and responsibility.</p><p>Its three wings — Army, Navy and Air — introduce cadets to different environments and experiences while upholding the shared NCC values.</p>
+   <div class="facts"><div class="fact"><strong>UNITY & DISCIPLINE</strong><small>NCC motto</small></div><div class="fact"><strong>3 WINGS</strong><small>Army • Navy • Air</small></div></div>
+  </div>
+ </div>
+</section>
+<section class="dark-band" id="airwing"><div class="section">
+ <div class="section-head reveal"><div><div class="eyebrow">02 / Aviation experience</div><h2>THE <span class="accent">AIR WING.</span></h2></div><p>Explore aviation, learn the fundamentals of flight and build confidence through practical exposure, teamwork and structured training.</p></div>
+ <div class="wing-grid">
+  <article class="wing-card reveal"><img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1000&q=85" alt="Aircraft in flight" loading="lazy"><div class="card-body"><div class="tag">Learn • Explore • Understand</div><h3>AVIATION & FLIGHT</h3><p>Discover the principles of flight, aircraft familiarisation, aerodynamics, navigation and the role of aviation in service and society.</p></div></article>
+  <article class="wing-card reveal delay1"><img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1000&q=85" alt="Rocket launch into the sky" loading="lazy"><div class="card-body"><div class="tag">Training • Teamwork • Growth</div><h3>CADET DEVELOPMENT</h3><p>Air Wing activities can include drill, camps, aero-modelling, flying or gliding exposure where available, and leadership development.</p></div></article>
+ </div>
+</div></section>
+<section class="section" id="squadron">
+ <div class="squadron">
+  <div class="squadron-mark reveal"><div class="roundel"><span>1 MAH<br>AIR SQN</span></div></div>
+  <div class="squadron-copy reveal delay1"><div class="eyebrow">03 / Our unit</div><h2>1 MAHARASHTRA<br><span class="accent">AIR SQUADRON</span></h2><p>This section is dedicated to the 1 Maharashtra Air Squadron NCC community. It will introduce the squadron, share its public activities and celebrate cadet achievements.</p><p>We will add verified squadron history, location, official insignia, training details and achievements once the unit-specific information and approved photographs are provided.</p><div class="squadron-note"><strong>NOTE:</strong> This is an introductory public information section. No private cadet records, internal schedules or restricted unit information are displayed here.</div></div>
+ </div>
+</section>
+<section class="dark-band" id="gallery"><div class="section">
+ <div class="section-head reveal"><div><div class="eyebrow">04 / Moments & memories</div><h2>THE CADET <span class="accent">SPIRIT.</span></h2></div><p>A visual space for public events, camps, aviation activities, ceremonies and achievements. Official squadron photographs can be added here.</p></div>
+ <div class="gallery-grid reveal">
+  <div class="gallery-tile"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=85" alt="View from an aircraft" loading="lazy"><span>Eyes on the horizon</span></div>
+  <div class="gallery-tile"><img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=700&q=80" alt="Aircraft in the sky" loading="lazy"><span>Aviation</span></div>
+  <div class="gallery-tile"><img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=700&q=80" alt="Rocket launch" loading="lazy"><span>Exploration</span></div>
+  <div class="gallery-tile"><img src="https://images.unsplash.com/photo-1508615070457-7ba30c8b1d6a?auto=format&fit=crop&w=700&q=80" alt="Aircraft wing and sky" loading="lazy"><span>Beyond limits</span></div>
+  <div class="gallery-tile"><img src="https://images.unsplash.com/photo-1506947411487-a56738267384?auto=format&fit=crop&w=700&q=80" alt="Small aircraft in flight" loading="lazy"><span>Flight & freedom</span></div>
+ </div>
+</div></section>
+<section class="access" id="login"><div class="section">
+ <div class="section-head reveal"><div><div class="eyebrow">05 / Restricted access</div><h2>ENTER THE <span class="accent">PORTAL.</span></h2></div><p>Internal cadet services are available only to authenticated users. Choose the login area that matches your role.</p></div>
+ <div class="access-grid">
+  <article class="access-card cadet reveal"><div class="tag">For registered cadets</div><h3>CADET LOGIN</h3><p>Access your personal cadet profile, internal notices, event information, attendance and RSVP requests after signing in.</p><a class="btn btn-primary" href="cadet-login.html">CADET ACCESS ↗</a></article>
+  <article class="access-card admin reveal delay1"><div class="tag">Authorised personnel only</div><h3>ADMIN LOGIN</h3><p>Manage cadet accounts, publish internal notices, create events and review attendance through the administrator area.</p><a class="btn btn-ghost" href="admin-login.html">ADMIN ACCESS ↗</a></article>
+ </div>
+ <p style="color:#91a5b9;font-size:10px;line-height:1.7;margin-top:20px">Portal login pages and secure authentication are the next development stage. Do not enter real credentials until authentication has been implemented.</p>
+</div></section>
+</main>
+<footer><div class="footer-inner"><span class="footer-brand">MAVERICKS / NCC AIR WING</span><span>Discipline • Unity • Service</span><span>© <span id="year"></span> Mavericks</span></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>

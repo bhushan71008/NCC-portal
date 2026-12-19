@@ -16,18 +16,27 @@ p{color:var(--muted);line-height:1.65;font-size:14px}
 .panel{margin-top:30px;padding:30px;background:var(--panel);border:1px solid #31516b;border-top:3px solid var(--sky)}
 label{display:block;font-size:11px;letter-spacing:1.5px;font-weight:bold;margin:18px 0 8px}
 input{width:100%;padding:14px;background:#081b30;border:1px solid #41617b;color:white;border-radius:2px;font-size:15px}
-button{margin-top:22px;width:100%;padding:15px;border:0;background:{{ACCENT}};color:white;font-weight:900;letter-spacing:1.5px;cursor:pointer}
+button{margin-top:22px;width:100%;padding:15px;border:0;background:var(--sky);color:white;font-weight:900;letter-spacing:1.5px;cursor:pointer}
 .notice{margin-top:18px;padding:13px;border-left:3px solid var(--sky);background:#0b2035;font-size:12px;color:#b8ccdc;line-height:1.6}
+#message{min-height:20px;color:#ff9da7;font-size:13px;margin-top:12px}
 footer{padding:22px 6vw;border-top:1px solid #24425c;color:#7f9bb4;font-size:11px;letter-spacing:1.5px}
 </style></head>
 <body>
 <header><div class="brand">MAVERICKS<small>NCC • AIR WING COMMUNITY</small></div><a class="back" href="login.html">← BACK TO LOGIN OPTIONS</a></header>
-<main><div class="kicker">01 / REGISTERED CADETS</div><h1>CADET LOGIN</h1><p>Access your cadet profile, internal notices, event information, attendance and RSVP services once secure sign-in is connected.</p>
-<section class="panel"><div class="kicker">SECURE PORTAL ACCESS</div>
-<form onsubmit="event.preventDefault();alert('Authentication is not connected yet. This is a design preview only. Please do not enter real credentials.');">
-<label for="identity">CADET ID</label><input id="identity" type="text" placeholder="Enter your cadet ID" autocomplete="off">
-<label for="password">PASSWORD</label><input id="password" type="password" placeholder="Enter password" autocomplete="off">
-<button type="submit">SIGN IN →</button></form>
-<div class="notice"><strong>DEVELOPMENT PREVIEW:</strong> Secure authentication and account verification have not been connected. Do not enter real passwords or sensitive information.</div></section>
+<main><div class="kicker">01 / REGISTERED CADETS</div><h1>CADET LOGIN</h1><p>Demo access to the cadet portal preview.</p>
+<section class="panel"><div class="kicker">TEMPORARY DEMO ACCESS</div>
+<form id="loginForm">
+<label for="identity">CADET ID</label><input id="identity" type="text" placeholder="Enter your cadet ID" autocomplete="off" required>
+<label for="password">PASSWORD</label><input id="password" type="password" placeholder="Enter password" autocomplete="off" required>
+<button type="submit">SIGN IN →</button><div id="message" role="status"></div></form>
+<div class="notice"><strong>IMPORTANT:</strong> Demo credentials are visible in this public website's source code. This is NOT secure authentication. Never use real or reused passwords or enter personal cadet information.</div></section>
 </main><footer>MAVERICKS / NCC AIR WING &nbsp; • &nbsp; DISCIPLINE • UNITY • SERVICE</footer>
-</body></html>
+<script>
+document.getElementById('loginForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const user=document.getElementById('identity').value.trim();
+ const pass=document.getElementById('password').value;
+ if(user==='cadet' && pass==='cadet'){window.location.href='cadet-dashboard.html';}
+ else{document.getElementById('message').textContent='Incorrect demo ID or password. Please try again.';}
+});
+</script></body></html>
